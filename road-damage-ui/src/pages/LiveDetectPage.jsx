@@ -6,7 +6,7 @@ import { API_BASE, getWebSocketUrl } from "../utils/apiConfig";
 const FRAME_INTERVAL_MS = 200; // ~5 FPS target
 const MAX_STREAM_SIDE = 640;
 const JPEG_QUALITY = 0.75;
-const STALE_TIMEOUT_MS = 1000;
+const STALE_TIMEOUT_MS = 6000;
 const STABILITY_WINDOW = 5;
 const STABILITY_MIN_HITS = 3;
 
@@ -269,7 +269,7 @@ export default function LiveDetectPage() {
   const checkHealth = useCallback(async () => {
     setHealthLoading(true);
     try {
-      const res = await axios.get(`${API_BASE}/health`, { timeout: 5000 });
+      const res = await axios.get(`${API_BASE}/health`, { timeout: 45000 });
       const data = res.data || {};
       const available = Boolean(data.model_loaded);
       setModelStatus({
@@ -323,7 +323,7 @@ export default function LiveDetectPage() {
     return () => observer.disconnect();
   }, [drawDetectionsOverlay, staleBoxes]);
 
-  // Clear stale boxes if no backend response arrives for > 1 second
+  // Clear stale boxes if no backend response arrives for > 6 seconds
   useEffect(() => {
     if (!cameraActive) return;
     const watchdog = setInterval(() => {
@@ -910,7 +910,7 @@ export default function LiveDetectPage() {
                 {cameraActive && liveResult && !staleBoxes
                   ? liveResult.recommended_action
                   : staleBoxes
-                  ? "Stale boxes cleared (>1s without response)"
+                  ? "Stale boxes cleared (>6s without response)"
                   : "Waiting for live frames"}
               </div>
             </div>

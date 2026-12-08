@@ -16,7 +16,7 @@ services:
       - key: YOLO_MODEL_PATH
         value: best.pt
       - key: LIVE_CONF_THRESHOLD
-        value: "0.35"
+        value: "0.25"
       - key: EMAIL_USER
         sync: false
       - key: EMAIL_PASS
