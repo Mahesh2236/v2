@@ -37,4 +37,4 @@ services:
         fromService:
           type: web
           name: irddp-backend
-          property: host
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
