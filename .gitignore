@@ -4,6 +4,7 @@ dataset/
 runs/
 *.pt
 !best.pt
+!yolov8n.pt
 .env
 reports.db
 uploads/*
