@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+dataset/
+runs/
+*.pt
+!best.pt
+.env
+reports.db
+uploads/*
+!uploads/.gitkeep
+road-damage-ui/node_modules/
+road-damage-ui/dist/
+annotated-images/
